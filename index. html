@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#145a42">
+<title>ورد الذاكرين</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f4f6ef;
+  color: #24352c;
+}
+header {
+  background: linear-gradient(145deg,#104b37,#207653);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  border-radius: 0 0 28px 28px;
+}
+header h1 {
+  font-size: 32px;
+  margin: 5px;
+}
+header .dedication {
+  color: #ffe4a8;
+  line-height: 2;
+  margin-top: 20px;
+  font-size: 17px;
+}
+header .subtitle {
+  font-size: 14px;
+  color: #e2eee6;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 18px;
+}
+.welcome {
+  text-align: center;
+  line-height: 1.9;
+  margin: 15px 0 22px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  background: white;
+  padding: 22px 10px;
+  border-radius: 17px;
+  text-align: center;
+  border: 1px solid #e1e8df;
+  box-shadow: 0 3px 10px #0000000a;
+  cursor: pointer;
+  color: #145a42;
+  font-size: 17px;
+}
+.card span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+.card:active {
+  background: #e4f1e8;
+}
+.panel {
+  display: none;
+  background: white;
+  padding: 20px;
+  margin-top: 18px;
+  border-radius: 18px;
+  line-height: 2;
+}
+.panel h2 {
+  color: #145a42;
+}
+.dhikr {
+  background: #f4f6ef;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+button {
+  background: #176747;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
+}
+.back {
+  background: #777;
+}
+#count {
+  font-size: 55px;
+  color: #145a42;
+  text-align: center;
+  margin: 20px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68776b;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="font-size:38px">۞</div>
+  <h1>وِرد الذاكرين</h1>
+  <div class="dedication">
+    صدقة جارية على روح أمي<br>
+    نسألكم الفاتحة لها<br>
+    ولأموات المسلمين أجمعين
+  </div>
+  <p class="subtitle">رفيقك اليومي لذكر الله والتفقه في الدين</p>
+</header>
+
+<main>
+
+<div id="home">
+  <div class="welcome">
+    <h2>أهلاً بك في ورد الذاكرين 🌿</h2>
+    <p>ابدأ يومك بذكر الله، واجعل لسانك عامراً بالتسبيح والاستغفار.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="show('morning')">
+      <span>🌅</span>أذكار الصباح
+    </div>
+    <div class="card" onclick="show('evening')">
+      <span>🌙</span>أذكار المساء
+    </div>
+    <div class="card" onclick="show('tasbeeh')">
+      <span>📿</span>السبحة الإلكترونية
+    </div>
+    <div class="card" onclick="show('info')">
+      <span>📖</span>معلومات دينية
+    </div>
+    <div class="card" onclick="show('questions')">
+      <span>❔</span>أسئلة وأجوبة
+    </div>
+    <div class="card" onclick="show('about')">
+      <span>🤍</span>عن التطبيق
+    </div>
+  </div>
+</div>
+
+<section id="morning" class="panel">
+  <h2>🌅 أذكار الصباح</h2>
+  <div class="dhikr">
+    <b>آية الكرسي</b>
+    <p>اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ... (البقرة: 255)</p>
+  </div>
+  <div class="dhikr">
+    <b>سورة الإخلاص</b>
+    <p>قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ.</p>
+    <b>التكرار: 3 مرات</b>
+  </div>
+  <div class="dhikr">
+    <b>سورة الفلق وسورة الناس</b>
+    <p>تُقرأ كل سورة ثلاث مرات.</p>
+  </div>
+  <button class="back" onclick="goHome()">العودة للرئيسية</button>
+</section>
+
+<section id="evening" class="panel">
+  <h2>🌙 أذكار المساء</h2>
+  <div class="dhikr">
+    <b>آية الكرسي</b>
+    <p>اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ... (البقرة: 255)</p>
+  </div>
+  <div class="dhikr">
+    <b>سورة الإخلاص والفلق والناس</b>
+    <p>تُقرأ كل سورة ثلاث مرات.</p>
+  </div>
+  <button class="back" onclick="goHome()">العودة للرئيسية</button>
+</section>
+
+<section id="tasbeeh" class="panel">
+  <h2>📿 السبحة الإلكترونية</h2>
+  <p style="text-align:center">سبحان الله وبحمده</p>
+  <div id="count">0</div>
+  <div style="text-align:center">
+    <button onclick="increase()">تسبيح</button>
+    <button class="back" onclick="resetCount()">تصفير العداد</button>
+  </div>
+</section>
+
+<section id="info" class="panel">
+  <h2>📖 معلومات دينية</h2>
+  <p>هنا سنضيف معلومات موثقة عن القرآن الكريم والسنة النبوية والسيرة وقصص الأنبياء.</p>
+  <p>سنراجع المصادر قبل نشر أي معلومة.</p>
+</section>
+
+<section id="questions" class="panel">
+  <h2>❔ أسئلة وأجوبة دينية</h2>
+  <p>هنا سنضيف أسئلة عن الصلاة والطهارة والصيام والعقيدة والمعاملات اليومية، مع توثيق الإجابات ومصادرها.</p>
+</section>
+
+<section id="about" class="panel">
+  <h2>عن ورد الذاكرين</h2>
+  <p>تطبيق إسلامي هدفه نشر الذكر والعلم النافع، مجاناً للجميع، دون إعلانات أو اشتراكات.</p>
+  <p>اللهم اجعله عملاً خالصاً لوجهك الكريم.</p>
+</section>
+
+</main>
+
+<footer>
+  ورد الذاكرين | اللهم اجعلنا من الذاكرين الشاكرين
+</footer>
+
+<script>
+function show(id) {
+  document.getElementById('home').style.display = 'none';
+  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+function goHome() {
+  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  document.getElementById('home').style.display = 'block';
+}
+let count = 0;
+function increase() {
+  count++;
+  document.getElementById('count').textContent = count;
+}
+function resetCount() {
+  count = 0;
+  document.getElementById('count').textContent = count;
+}
+</script>
+
+</body>
+</html>
