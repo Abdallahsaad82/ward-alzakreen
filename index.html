@@ -291,14 +291,20 @@ const surahs = [
 "قريش","الماعون","الكوثر","الكافرون","النصر",
 "المسد","الإخلاص","الفلق","الناس"
 ];
+window.addEventListener('load', function() {
+  const surahSelect = document.getElementById('surahSelect');
 
-const surahSelect = document.getElementById('surahSelect');
+  if (!surahSelect) {
+    alert('قائمة السور غير موجودة');
+    return;
+  }
 
-surahs.forEach((name, index) => {
-  const option = document.createElement('option');
-  option.value = index + 1;
-  option.textContent = (index + 1) + " - " + name;
-  surahSelect.appendChild(option);
+  surahs.forEach((name, index) => {
+    const option = document.createElement('option');
+    option.value = index + 1;
+    option.textContent = (index + 1) + ' - ' + name;
+    surahSelect.appendChild(option);
+  });
 });
 </script>
 <!-- إعادة محاولة نشر الموقع -->
