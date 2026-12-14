@@ -113,6 +113,30 @@ footer {
   color: #68776b;
   font-size: 13px;
 }
+  #mushafViewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #111;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#mushafViewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+#mushafViewer button {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 2;
+}
 </style>
 </head>
 
