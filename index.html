@@ -441,11 +441,36 @@ const mushafMetadataReady = Promise.all([
   mushafFull.src = mushafPage.src;
   mushafPage.onclick = openMushaf;
 
-  document.getElementById('juzNumber').textContent =
-    'الصفحة ' + page;
+mushafMetadataReady.then(() => {
+  const pageInfo = mushafPagesData.find(
+    item => Number(item.page) === page
+  );
 
-  document.getElementById('hizbNumber').textContent =
-    'المصحف الشريف';
+  if (!pageInfo) return;
+
+  const isBeforeOrAt = item =>
+    item.sura < pageInfo.sura ||
+    (item.sura === pageInfo.sura &&
+     item.aya <= pageInfo.aya);
+
+  const currentJuz = mushafJuzData
+    .filter(isBeforeOrAt)
+    .pop();
+
+  const currentQuarter = mushafHizbData
+    .filter(isBeforeOrAt)
+    .pop();
+
+  if (currentJuz) {
+    document.getElementById('juzNumber').textContent =
+      'الجزء ' + currentJuz.index;
+  }
+
+  if (currentQuarter) {
+    document.getElementById('hizbNumber').textContent =
+      'الحزب ' + Math.ceil(currentQuarter.index / 4);
+  }
+});
 }
 
 function closeMushaf() {
