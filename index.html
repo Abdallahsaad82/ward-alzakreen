@@ -459,12 +459,20 @@ mushafViewer.addEventListener('touchend', function(e) {
   }
 });
   surahSelect.addEventListener('change', function() {
-    const surahNumber = Number(this.value);
+  const surahNumber = Number(this.value);
 
-    if (surahNumber >= 1 && surahNumber <= 114) {
-      showMushafPage(surahPages[surahNumber - 1]);
-    }
-  });
+  if (surahNumber >= 1 && surahNumber <= 114) {
+    const surahFile = String(surahNumber).padStart(3, '0');
+
+    quranAudio.src =
+      'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/' +
+      surahFile + '.mp3';
+
+    quranAudio.load();
+
+    showMushafPage(surahPages[surahNumber - 1]);
+  }
+});
 
   quranPage.addEventListener('change', function() {
     showMushafPage(this.value);
