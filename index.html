@@ -482,8 +482,18 @@ showMushafPage(surahPages[surahNumber - 1]);
 </script>
 <!-- إعادة محاولة نشر الموقع -->
   <div id="mushafViewer">
+
+  <div id="mushafTopBar">
+    <span id="juzNumber">الجزء --</span>
+    <span id="hizbNumber">الحزب --</span>
+
+    <button onclick="openAudioOptions()">
+      استماع 🔊
+    </button>
+  </div>
+
   <button onclick="closeMushaf()">إغلاق ✖</button>
+
   <img id="mushafFull" src="" alt="المصحف الشريف">
+
 </div>
-</body>
-</html>
