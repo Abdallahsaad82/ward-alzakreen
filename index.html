@@ -374,6 +374,13 @@ window.addEventListener('load', function() {
     mushafFull.src = mushafPage.src;
 mushafPage.onclick = openMushaf;
   }
+  function openMushaf() {
+  document.getElementById('mushafViewer').style.display = 'flex';
+}
+
+function closeMushaf() {
+  document.getElementById('mushafViewer').style.display = 'none';
+}
 
   surahSelect.addEventListener('change', function() {
     const surahNumber = Number(this.value);
