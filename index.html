@@ -451,10 +451,10 @@ mushafViewer.addEventListener('touchend', function(e) {
 
   if (Math.abs(diffX) > 60 && Math.abs(diffX) > diffY) {
     if (diffX > 0) {
-      showMushafPage(Number(quranPage.value) + 1);
-    } else {
-      showMushafPage(Number(quranPage.value) - 1);
-    }
+  showMushafPage(Number(quranPage.value) - 1);
+} else {
+  showMushafPage(Number(quranPage.value) + 1);
+}
   }
 });
   surahSelect.addEventListener('change', function() {
