@@ -440,11 +440,11 @@ const mushafMetadataReady = Promise.all([
 
   mushafFull.src = mushafPage.src;
   mushafPage.onclick = openMushaf;
+document.getElementById('juzNumber').textContent =
+  'الصفحة ' + page;
 
-mushafMetadataReady.then(() => {
-  const pageInfo = mushafPagesData.find(
-    item => Number(item.page) === page
-  );
+document.getElementById('hizbNumber').textContent =
+  'المصحف الشريف';
 
   if (!pageInfo) return;
 
