@@ -392,6 +392,37 @@ const quranAudio = document.getElementById('quranAudio');
     option.textContent = (index + 1) + ' - ' + name;
     surahSelect.appendChild(option);
   });
+  let mushafPagesData = null;
+let mushafJuzData = null;
+let mushafHizbData = null;
+
+const mushafMetadataReady = Promise.all([
+  fetch('https://raw.githubusercontent.com/Mushaf-Learning/quran-text/main/metadata/pages.json')
+    .then(response => response.json()),
+
+  fetch('https://raw.githubusercontent.com/Mushaf-Learning/quran-text/main/metadata/quran-data.xml')
+    .then(response => response.text())
+]).then(([pages, xml]) => {
+  const doc = new DOMParser().parseFromString(xml, 'text/xml');
+
+  mushafPagesData = pages;
+
+  mushafJuzData = Array.from(
+    doc.querySelectorAll('juzs juz')
+  ).map(item => ({
+    index: Number(item.getAttribute('index')),
+    sura: Number(item.getAttribute('sura')),
+    aya: Number(item.getAttribute('aya'))
+  }));
+
+  mushafHizbData = Array.from(
+    doc.querySelectorAll('hizbs quarter')
+  ).map(item => ({
+    index: Number(item.getAttribute('index')),
+    sura: Number(item.getAttribute('sura')),
+    aya: Number(item.getAttribute('aya'))
+  }));
+});
 
   function showMushafPage(page) {
   page = Number(page);
