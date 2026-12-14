@@ -438,7 +438,8 @@ mushafViewer.addEventListener('touchstart', function(e) {
 });
 
 mushafViewer.addEventListener('touchend', function(e) {
-  if (mushafScale !== 1 || e.changedTouches.length !== 1) {
+  if (e.changedTouches.length !== 1) {
+   {
     return;
   }
 
