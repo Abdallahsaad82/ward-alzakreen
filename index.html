@@ -470,14 +470,6 @@ mushafViewer.addEventListener('touchend', function(e) {
 
     quranAudio.load();
 
-quranAudio.onloadedmetadata = function() {
-  alert('الصوت اتحمّل بنجاح');
-};
-
-quranAudio.onerror = function() {
-  alert('حصل خطأ في تحميل الصوت');
-};
-
 showMushafPage(surahPages[surahNumber - 1]);
   }
 });
