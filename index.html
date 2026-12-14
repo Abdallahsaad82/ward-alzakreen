@@ -394,23 +394,27 @@ const quranAudio = document.getElementById('quranAudio');
   });
 
   function showMushafPage(page) {
-    page = Number(page);
+  page = Number(page);
 
-    if (!Number.isInteger(page) || page < 1 || page > 604) {
-      return;
-    }
-
-    quranPage.value = page;
-    mushafPage.src =
-      'https://api.islamic.app/v1/mushaf/page/' +
-      page +
-      '.svg?font=uthmani&theme=light&width=720';
-    
-    mushafFull.src = mushafPage.src;
-mushafPage.onclick = openMushaf;
+  if (!Number.isInteger(page) || page < 1 || page > 604) {
+    return;
   }
-  function openMushaf() {
-  document.getElementById('mushafViewer').style.display = 'flex';
+
+  quranPage.value = page;
+
+  mushafPage.src =
+    'https://api.islamic.app/v1/mushaf/page/' +
+    page +
+    '.svg?font=uthmani&theme=light&width=720';
+
+  mushafFull.src = mushafPage.src;
+  mushafPage.onclick = openMushaf;
+
+  document.getElementById('juzNumber').textContent =
+    'الصفحة ' + page;
+
+  document.getElementById('hizbNumber').textContent =
+    'المصحف الشريف';
 }
 
 function closeMushaf() {
