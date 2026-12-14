@@ -381,6 +381,41 @@ mushafPage.onclick = openMushaf;
 function closeMushaf() {
   document.getElementById('mushafViewer').style.display = 'none';
 }
+  let mushafScale = 1;
+let mushafStartDistance = 0;
+let mushafStartScale = 1;
+
+const mushafViewer = document.getElementById('mushafViewer');
+const mushafFull = document.getElementById('mushafFull');
+
+mushafViewer.addEventListener('touchstart', function(e) {
+  if (e.touches.length === 2) {
+    mushafStartDistance = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    mushafStartScale = mushafScale;
+  }
+});
+
+mushafViewer.addEventListener('touchmove', function(e) {
+  if (e.touches.length === 2) {
+    e.preventDefault();
+
+    const distance = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+
+    mushafScale = Math.min(4, Math.max(1, mushafStartScale * distance / mushafStartDistance));
+    mushafFull.style.transform = 'scale(' + mushafScale + ')';
+  }
+}, { passive: false });
+
+function resetMushafZoom() {
+  mushafScale = 1;
+  mushafFull.style.transform = 'scale(1)';
+}
 
   surahSelect.addEventListener('change', function() {
     const surahNumber = Number(this.value);
