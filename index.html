@@ -255,7 +255,18 @@ function goHome() {
   document.getElementById('home').style.display = 'block';
 }
 let count = 0;
-function increase() {const surahs = [
+
+function increase() {
+  count++;
+  document.getElementById('count').textContent = count;
+}
+
+function resetCount() {
+  count = 0;
+  document.getElementById('count').textContent = count;
+}
+
+const surahs = [
 "الفاتحة","البقرة","آل عمران","النساء","المائدة",
 "الأنعام","الأعراف","الأنفال","التوبة","يونس",
 "هود","يوسف","الرعد","إبراهيم","الحجر",
@@ -289,13 +300,6 @@ surahs.forEach((name, index) => {
   option.textContent = (index + 1) + " - " + name;
   surahSelect.appendChild(option);
 });
-  count++;
-  document.getElementById('count').textContent = count;
-}
-function resetCount() {
-  count = 0;
-  document.getElementById('count').textContent = count;
-}
 </script>
 <!-- إعادة محاولة نشر الموقع -->
 </body>
