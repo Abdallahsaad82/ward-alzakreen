@@ -46,17 +46,17 @@ footer{text-align:center;padding:25px;color:#68776b;font-size:13px}
 <main>
 <div id="home">
 <div class="welcome"><h2>أهلاً بك في ورد الذاكرين 🌿</h2><p>ابدأ يومك بذكر الله، واجعل لسانك عامراً بالتسبيح والاستغفار.</p></div>
-<div class="card" onclick="show('quran')"><span>📖</span>القرآن الكريم</div>
+<div class="card" data-open="quran"><span>📖</span>القرآن الكريم</div>
 <div class="grid">
-<div class="card" onclick="show('morning')"><span>🌅</span>أذكار الصباح</div>
-<div class="card" onclick="show('evening')"><span>🌙</span>أذكار المساء</div>
-<div class="card" onclick="show('prayer')"><span>🕌</span>أذكار بعد الصلاة</div>
-<div class="card" onclick="show('sleep')"><span>🛏️</span>أذكار النوم</div>
-<div class="card" onclick="show('tasbeeh')"><span>📿</span>السبحة الإلكترونية</div>
-<div class="card" onclick="show('istighfar')"><span>🤲</span>مسبحة الاستغفار</div>
-<div class="card" onclick="show('info')"><span>📚</span>معلومات دينية</div>
-<div class="card" onclick="show('questions')"><span>❔</span>أسئلة وأجوبة</div>
-<div class="card" onclick="show('about')"><span>🤍</span>عن التطبيق</div>
+<div class="card" data-open="morning"><span>🌅</span>أذكار الصباح</div>
+<div class="card" data-open="evening"><span>🌙</span>أذكار المساء</div>
+<div class="card" data-open="prayer"><span>🕌</span>أذكار بعد الصلاة</div>
+<div class="card" data-open="sleep"><span>🛏️</span>أذكار النوم</div>
+<div class="card" data-open="tasbeeh"><span>📿</span>السبحة الإلكترونية</div>
+<div class="card" data-open="istighfar"><span>🤲</span>مسبحة الاستغفار</div>
+<div class="card" data-open="info"><span>📚</span>معلومات دينية</div>
+<div class="card" data-open="questions"><span>❔</span>أسئلة وأجوبة</div>
+<div class="card" data-open="about"><span>🤍</span>عن التطبيق</div>
 </div>
 </div>
 <section id="quran" class="panel">
@@ -68,7 +68,7 @@ footer{text-align:center;padding:25px;color:#68776b;font-size:13px}
 <p>للقراءة: اضغط على الصفحة لتكبيرها، واسحب للتنقل.</p>
 <img id="mushafPage" alt="صفحة المصحف الشريف" style="width:100%;border:1px solid #ddd;border-radius:8px">
 <div style="text-align:center"><button id="prev">الصفحة السابقة</button><button id="next">الصفحة التالية</button></div>
-<button class="back" onclick="goHome()">العودة للرئيسية</button>
+<button class="back" data-home="1">العودة للرئيسية</button>
 </section>
 <section id="morning" class="panel"></section>
 <section id="evening" class="panel"></section>
@@ -79,7 +79,7 @@ footer{text-align:center;padding:25px;color:#68776b;font-size:13px}
 <p style="text-align:center">سبحان الله وبحمده</p>
 <div id="count" class="count">0</div>
 <div style="text-align:center"><button id="tasbeehAdd">تسبيح</button><button class="back" id="tasbeehReset">تصفير العداد</button></div>
-<button class="back" onclick="goHome()">العودة للرئيسية</button>
+<button class="back" data-home="1">العودة للرئيسية</button>
 </section>
 <section id="istighfar" class="panel">
 <h2>🤲 مسبحة الاستغفار</h2>
@@ -87,18 +87,40 @@ footer{text-align:center;padding:25px;color:#68776b;font-size:13px}
 <div id="istCount" class="count">0</div>
 <p id="istInfo" style="text-align:center"></p>
 <div style="text-align:center"><button id="istAdd" style="width:170px;height:170px;border-radius:50%;font-size:22px">أستغفر الله</button><br><button class="back" id="istReset">تصفير العداد</button></div>
-<button class="back" onclick="goHome()">العودة للرئيسية</button>
+<button class="back" data-home="1">العودة للرئيسية</button>
 </section>
-<section id="info" class="panel"><h2>📚 معلومات دينية</h2><p>هنا سنضيف معلومات موثقة عن القرآن الكريم والسنة النبوية والسيرة وقصص الأنبياء.</p><p>سنراجع المصادر قبل نشر أي معلومة.</p><button class="back" onclick="goHome()">العودة للرئيسية</button></section>
-<section id="questions" class="panel"><h2>❔ أسئلة وأجوبة دينية</h2><p>هنا سنضيف أسئلة عن الصلاة والطهارة والصيام والعقيدة والمعاملات اليومية، مع توثيق الإجابات ومصادرها.</p><button class="back" onclick="goHome()">العودة للرئيسية</button></section>
-<section id="about" class="panel"><h2>عن ورد الذاكرين</h2><p>تطبيق إسلامي هدفه نشر الذكر والعلم النافع، مجاناً للجميع، دون إعلانات أو اشتراكات.</p><p>اللهم اجعله عملاً خالصاً لوجهك الكريم.</p><button class="back" onclick="goHome()">العودة للرئيسية</button></section>
+<section id="info" class="panel"><h2>📚 معلومات دينية</h2><p>هنا سنضيف معلومات موثقة عن القرآن الكريم والسنة النبوية والسيرة وقصص الأنبياء.</p><p>سنراجع المصادر قبل نشر أي معلومة.</p><button class="back" data-home="1">العودة للرئيسية</button></section>
+<section id="questions" class="panel"><h2>❔ أسئلة وأجوبة دينية</h2><p>هنا سنضيف أسئلة عن الصلاة والطهارة والصيام والعقيدة والمعاملات اليومية، مع توثيق الإجابات ومصادرها.</p><button class="back" data-home="1">العودة للرئيسية</button></section>
+<section id="about" class="panel"><h2>عن ورد الذاكرين</h2><p>تطبيق إسلامي هدفه نشر الذكر والعلم النافع، مجاناً للجميع، دون إعلانات أو اشتراكات.</p><p>اللهم اجعله عملاً خالصاً لوجهك الكريم.</p><button class="back" data-home="1">العودة للرئيسية</button></section>
 </main>
 <footer>ورد الذاكرين | اللهم اجعلنا من الذاكرين الشاكرين</footer>
 <div id="mushafViewer"><button id="close">إغلاق ✖</button><img id="mushafFull" alt="المصحف الشريف"></div>
 <script>
 const $=id=>document.getElementById(id);
-function show(id){$('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.style.display='none');$(id).style.display='block';if(id!=='quran')$('audio').pause();scrollTo(0,0)}
-function goHome(){document.querySelectorAll('.panel').forEach(p=>p.style.display='none');$('home').style.display='block';$('audio').pause();scrollTo(0,0)}
+// التنقل يعمل بمستمعات JavaScript بدلاً من onclick داخل HTML؛ لتوافق أفضل مع معاينات الهاتف.
+function openSection(id){
+  const target=$(id);
+  const home=$('home');
+  if(!target || !home) return;
+  home.style.display='none';
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+  target.style.display='block';
+  if(id!=='quran' && $('audio')) $('audio').pause();
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+  $('home').style.display='block';
+  if($('audio')) $('audio').pause();
+  window.scrollTo(0,0);
+}
+// تفويض النقر يجعل أزرار العودة التي تُضاف لاحقاً تعمل أيضاً.
+document.addEventListener('click',function(event){
+  const openButton=event.target.closest('[data-open]');
+  if(openButton){event.preventDefault();openSection(openButton.getAttribute('data-open'));return;}
+  const homeButton=event.target.closest('[data-home]');
+  if(homeButton){event.preventDefault();goHome();}
+});
 function load(k,d){try{const value=JSON.parse(localStorage.getItem(k));return value===null?d:value}catch(e){return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 
@@ -135,7 +157,7 @@ const el=document.createElement('div'),k=id+i;el.className='dhikr z';
 const paint=()=>{const c=Number(s.n[k])||0;el.textContent='';el.append(document.createTextNode(text));const b=document.createElement('b');b.textContent=c>=max?'✓ تم':c+' / '+max;el.appendChild(b);el.classList.toggle('ok',c>=max);el.setAttribute('aria-label','عدد التكرار '+Math.min(c,max)+' من '+max)};
 el.setAttribute('role','button');el.tabIndex=0;const increment=()=>{const current=Number(s.n[k])||0;if(current<max){s.n[k]=current+1;store('adhkar',s);paint()}};el.onclick=increment;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();increment()}};
 paint();sec.appendChild(el)});
-sec.insertAdjacentHTML('beforeend','<button class="back" onclick="goHome()">العودة للرئيسية</button>')});
+sec.insertAdjacentHTML('beforeend','<button class="back" data-home="1">العودة للرئيسية</button>')});
 })();
 
 /* الاستغفار */
