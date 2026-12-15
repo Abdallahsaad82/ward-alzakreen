@@ -5,580 +5,183 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#145a42">
 <title>ورد الذاكرين</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #f4f6ef;
-  color: #24352c;
-}
-header {
-  background: linear-gradient(145deg,#104b37,#207653);
-  color: white;
-  text-align: center;
-  padding: 35px 15px;
-  border-radius: 0 0 28px 28px;
-}
-header h1 {
-  font-size: 32px;
-  margin: 5px;
-}
-header .dedication {
-  color: #ffe4a8;
-  line-height: 2;
-  margin-top: 20px;
-  font-size: 17px;
-}
-header .subtitle {
-  font-size: 14px;
-  color: #e2eee6;
-}
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 18px;
-}
-.welcome {
-  text-align: center;
-  line-height: 1.9;
-  margin: 15px 0 22px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.card {
-  background: white;
-  padding: 22px 10px;
-  border-radius: 17px;
-  text-align: center;
-  border: 1px solid #e1e8df;
-  box-shadow: 0 3px 10px #0000000a;
-  cursor: pointer;
-  color: #145a42;
-  font-size: 17px;
-}
-.card span {
-  display: block;
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-.card:active {
-  background: #e4f1e8;
-}
-.panel {
-  display: none;
-  background: white;
-  padding: 20px;
-  margin-top: 18px;
-  border-radius: 18px;
-  line-height: 2;
-}
-.panel h2 {
-  color: #145a42;
-}
-.dhikr {
-  background: #f4f6ef;
-  padding: 15px;
-  border-radius: 12px;
-  margin: 12px 0;
-}
-button {
-  background: #176747;
-  color: white;
-  border: 0;
-  padding: 12px 20px;
-  border-radius: 12px;
-  font-size: 16px;
-  cursor: pointer;
-  margin: 5px;
-}
-.back {
-  background: #777;
-}
-#count {
-  font-size: 55px;
-  color: #145a42;
-  text-align: center;
-  margin: 20px;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #68776b;
-  font-size: 13px;
-}
-  #mushafViewer {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #111;
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  touch-action: none;
-}
-
-  #mushafViewer img {
-  width: auto;
-  height: auto;
-  max-width: 100vw;
-  max-height: 100dvh;
-  object-fit: contain;
-}
-
-
-#mushafViewer > button {
-  position: absolute;
-  top: 65px;
-  left: 15px;
-  z-index: 20;
-}
-  #mushafTopBar {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  min-height: 55px;
-  background: #145a42;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding: 8px;
-  z-index: 10;
-}
-
-#mushafTopBar button {
-  position: static;
-  background: #d4af37;
-  color: #111;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
-}
-  #mushafPage {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6ef;color:#24352c}
+header{background:linear-gradient(145deg,#104b37,#207653);color:#fff;text-align:center;padding:35px 15px;border-radius:0 0 28px 28px}
+header h1{font-size:32px;margin:5px}
+header .dedication{color:#ffe4a8;line-height:2;margin-top:20px;font-size:17px}
+header .subtitle{font-size:14px;color:#e2eee6}
+main{max-width:650px;margin:auto;padding:18px}
+.welcome{text-align:center;line-height:1.9;margin:15px 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{background:#fff;padding:22px 10px;border-radius:17px;text-align:center;border:1px solid #e1e8df;cursor:pointer;color:#145a42;font-size:17px}
+.card span{display:block;font-size:30px;margin-bottom:10px}
+.panel{display:none;background:#fff;padding:20px;margin-top:18px;border-radius:18px;line-height:2}
+.panel h2{color:#145a42}
+.dhikr{background:#f4f6ef;padding:15px;border-radius:12px;margin:12px 0}
+.z{cursor:pointer;text-align:center;font-size:19px}
+.z b{display:block;color:#145a42}
+.z.ok{background:#d5ebdd}
+select,input,audio{width:100%;font-size:16px;padding:6px}
+button{background:#176747;color:#fff;border:0;padding:12px 20px;border-radius:12px;font-size:16px;cursor:pointer;margin:5px}
+.back{background:#777}
+.count{font-size:55px;color:#145a42;text-align:center;margin:20px;font-variant-numeric:tabular-nums}
+button:disabled{opacity:.45;cursor:not-allowed}
+#mushafViewer img{transform-origin:center center;will-change:transform}
+.quran-status{font-size:13px;color:#68776b;text-align:center}
+footer{text-align:center;padding:25px;color:#68776b;font-size:13px}
+#mushafViewer{display:none;position:fixed;inset:0;background:#fff;z-index:9999;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+#mushafViewer img{width:100%;height:100%;object-fit:contain}
+#mushafViewer button{position:absolute;top:env(safe-area-inset-top,0px);left:0;z-index:2;opacity:.6;padding:6px 10px;font-size:13px}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div style="font-size:38px">۞</div>
-  <h1>وِرد الذاكرين</h1>
-  <div class="dedication">
-    صدقة جارية على روح أمي<br>
-    نسألكم الفاتحة لها<br>
-    ولأموات المسلمين أجمعين
-  </div>
-  <p class="subtitle">رفيقك اليومي لذكر الله والتفقه في الدين</p>
+<div style="font-size:38px">۞</div>
+<h1>وِرد الذاكرين</h1>
+<div class="dedication">صدقة جارية على روح أمي<br>نسألكم الفاتحة لها<br>ولأموات المسلمين أجمعين</div>
+<p class="subtitle">رفيقك اليومي لذكر الله والتفقه في الدين</p>
 </header>
-
 <main>
-
 <div id="home">
-  <div class="welcome">
-    <h2>أهلاً بك في ورد الذاكرين 🌿</h2>
-    <p>ابدأ يومك بذكر الله، واجعل لسانك عامراً بالتسبيح والاستغفار.</p>
-  </div>
-<div class="card" onclick="show('quran')">
-  <span>📖</span>القرآن الكريم
+<div class="welcome"><h2>أهلاً بك في ورد الذاكرين 🌿</h2><p>ابدأ يومك بذكر الله، واجعل لسانك عامراً بالتسبيح والاستغفار.</p></div>
+<div class="card" onclick="show('quran')"><span>📖</span>القرآن الكريم</div>
+<div class="grid">
+<div class="card" onclick="show('morning')"><span>🌅</span>أذكار الصباح</div>
+<div class="card" onclick="show('evening')"><span>🌙</span>أذكار المساء</div>
+<div class="card" onclick="show('prayer')"><span>🕌</span>أذكار بعد الصلاة</div>
+<div class="card" onclick="show('sleep')"><span>🛏️</span>أذكار النوم</div>
+<div class="card" onclick="show('tasbeeh')"><span>📿</span>السبحة الإلكترونية</div>
+<div class="card" onclick="show('istighfar')"><span>🤲</span>مسبحة الاستغفار</div>
+<div class="card" onclick="show('info')"><span>📚</span>معلومات دينية</div>
+<div class="card" onclick="show('questions')"><span>❔</span>أسئلة وأجوبة</div>
+<div class="card" onclick="show('about')"><span>🤍</span>عن التطبيق</div>
 </div>
-  <div class="grid">
-    <div class="card" onclick="show('morning')">
-      <span>🌅</span>أذكار الصباح
-    </div>
-    <div class="card" onclick="show('evening')">
-      <span>🌙</span>أذكار المساء
-    </div>
-    <div class="card" onclick="show('tasbeeh')">
-      <span>📿</span>السبحة الإلكترونية
-    </div>
-    <div class="card" onclick="show('info')">
-      <span>📖</span>معلومات دينية
-    </div>
-    <div class="card" onclick="show('questions')">
-      <span>❔</span>أسئلة وأجوبة
-    </div>
-    <div class="card" onclick="show('about')">
-      <span>🤍</span>عن التطبيق
-    </div>
-  </div>
 </div>
 <section id="quran" class="panel">
-  <h2>📖 القرآن الكريم</h2>
-  <div class="dhikr">
-  <label for="surahSelect">اختر السورة:</label>
-  <select id="surahSelect">
-    <option value="">اختر سورة من القرآن الكريم</option>
-  </select>
-</div>
-  <div class="dhikr">
-  <label for="quranPage">اختر رقم الصفحة:</label>
-  <input type="number" id="quranPage" min="1" max="604" value="1">
-</div><p>المصحف الشريف بالرسم العثماني</p>
-
-<div style="text-align:center; margin:15px 0;">
-  <img
-    id="mushafPage"
-    src="https://api.islamic.app/v1/mushaf/page/1.svg?font=uthmani&theme=light&width=720"
-    alt="صفحة المصحف الشريف"
-    style="width:100%; height:auto; border:1px solid #ddd; border-radius:8px;"
-  >
-</div>
-  <p>الاستماع إلى المصحف المرتل بصوت الشيخ محمد صديق المنشاوي</p>
-<audio id="quranAudio" controls style="width:100%; margin:15px 0;">
-  متصفحك لا يدعم تشغيل الصوت.
-</audio>
-  <button class="back" onclick="goHome()">العودة للرئيسية</button>
+<h2>📖 القرآن الكريم</h2>
+<div class="dhikr"><label for="surahSelect">اختر السورة:</label><select id="surahSelect"></select></div>
+<div class="dhikr"><label for="quranPage">رقم الصفحة:</label><input type="number" id="quranPage" min="1" max="604" value="1"><div id="quranStatus" class="quran-status" aria-live="polite"></div></div>
+<div class="dhikr">🎧 للاستماع: الشيخ محمد صديق المنشاوي (مرتل)<audio id="audio" controls preload="none"></audio></div>
+<button id="openFull" style="width:100%;margin:0">📖 اقرأ بملء الشاشة</button>
+<p>للقراءة: اضغط على الصفحة لتكبيرها، واسحب للتنقل.</p>
+<img id="mushafPage" alt="صفحة المصحف الشريف" style="width:100%;border:1px solid #ddd;border-radius:8px">
+<div style="text-align:center"><button id="prev">الصفحة السابقة</button><button id="next">الصفحة التالية</button></div>
+<button class="back" onclick="goHome()">العودة للرئيسية</button>
 </section>
-<section id="morning" class="panel">
-  <h2>🌅 أذكار الصباح</h2>
-  <div class="dhikr">
-    <b>آية الكرسي</b>
-    <p>اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ... (البقرة: 255)</p>
-  </div>
-  <div class="dhikr">
-    <b>سورة الإخلاص</b>
-    <p>قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ.</p>
-    <b>التكرار: 3 مرات</b>
-  </div>
-  <div class="dhikr">
-    <b>سورة الفلق وسورة الناس</b>
-    <p>تُقرأ كل سورة ثلاث مرات.</p>
-  </div>
-  <button class="back" onclick="goHome()">العودة للرئيسية</button>
-</section>
-
-<section id="evening" class="panel">
-  <h2>🌙 أذكار المساء</h2>
-  <div class="dhikr">
-    <b>آية الكرسي</b>
-    <p>اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ... (البقرة: 255)</p>
-  </div>
-  <div class="dhikr">
-    <b>سورة الإخلاص والفلق والناس</b>
-    <p>تُقرأ كل سورة ثلاث مرات.</p>
-  </div>
-  <button class="back" onclick="goHome()">العودة للرئيسية</button>
-</section>
-
+<section id="morning" class="panel"></section>
+<section id="evening" class="panel"></section>
+<section id="prayer" class="panel"></section>
+<section id="sleep" class="panel"></section>
 <section id="tasbeeh" class="panel">
-  <h2>📿 السبحة الإلكترونية</h2>
-  <p style="text-align:center">سبحان الله وبحمده</p>
-  <div id="count">0</div>
-  <div style="text-align:center">
-    <button onclick="increase()">تسبيح</button>
-    <button class="back" onclick="resetCount()">تصفير العداد</button>
-    </div>
-  <button class="back" onclick="goHome()">العودة للرئيسية</button>
-</section>
-
-<section id="info" class="panel">
-  <h2>📖 معلومات دينية</h2>
-  <p>هنا سنضيف معلومات موثقة عن القرآن الكريم والسنة النبوية والسيرة وقصص الأنبياء.</p>
-    <p>سنراجع المصادر قبل نشر أي معلومة.</p>
-  <button class="back" onclick="goHome()">العودة للرئيسية</button>
-</section>
-
-<section id="questions" class="panel">
-  <h2>❔ أسئلة وأجوبة دينية</h2>
-  <p>هنا سنضيف أسئلة عن الصلاة والطهارة والصيام والعقيدة والمعاملات اليومية، مع توثيق الإجابات ومصادرها.</p>
+<h2>📿 السبحة الإلكترونية</h2>
+<p style="text-align:center">سبحان الله وبحمده</p>
+<div id="count" class="count">0</div>
+<div style="text-align:center"><button id="tasbeehAdd">تسبيح</button><button class="back" id="tasbeehReset">تصفير العداد</button></div>
 <button class="back" onclick="goHome()">العودة للرئيسية</button>
 </section>
-
-<section id="about" class="panel">
-  <h2>عن ورد الذاكرين</h2>
-  <p>تطبيق إسلامي هدفه نشر الذكر والعلم النافع، مجاناً للجميع، دون إعلانات أو اشتراكات.</p>
-  <p>اللهم اجعله عملاً خالصاً لوجهك الكريم.</p>
+<section id="istighfar" class="panel">
+<h2>🤲 مسبحة الاستغفار</h2>
+<select id="phrase"><option>أَسْتَغْفِرُ اللَّهَ</option><option>أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</option><option>رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ</option></select>
+<div id="istCount" class="count">0</div>
+<p id="istInfo" style="text-align:center"></p>
+<div style="text-align:center"><button id="istAdd" style="width:170px;height:170px;border-radius:50%;font-size:22px">أستغفر الله</button><br><button class="back" id="istReset">تصفير العداد</button></div>
 <button class="back" onclick="goHome()">العودة للرئيسية</button>
 </section>
-
+<section id="info" class="panel"><h2>📚 معلومات دينية</h2><p>هنا سنضيف معلومات موثقة عن القرآن الكريم والسنة النبوية والسيرة وقصص الأنبياء.</p><p>سنراجع المصادر قبل نشر أي معلومة.</p><button class="back" onclick="goHome()">العودة للرئيسية</button></section>
+<section id="questions" class="panel"><h2>❔ أسئلة وأجوبة دينية</h2><p>هنا سنضيف أسئلة عن الصلاة والطهارة والصيام والعقيدة والمعاملات اليومية، مع توثيق الإجابات ومصادرها.</p><button class="back" onclick="goHome()">العودة للرئيسية</button></section>
+<section id="about" class="panel"><h2>عن ورد الذاكرين</h2><p>تطبيق إسلامي هدفه نشر الذكر والعلم النافع، مجاناً للجميع، دون إعلانات أو اشتراكات.</p><p>اللهم اجعله عملاً خالصاً لوجهك الكريم.</p><button class="back" onclick="goHome()">العودة للرئيسية</button></section>
 </main>
-
-<footer>
-  ورد الذاكرين | اللهم اجعلنا من الذاكرين الشاكرين
-</footer>
-
+<footer>ورد الذاكرين | اللهم اجعلنا من الذاكرين الشاكرين</footer>
+<div id="mushafViewer"><button id="close">إغلاق ✖</button><img id="mushafFull" alt="المصحف الشريف"></div>
 <script>
-function show(id) {
-  document.getElementById('home').style.display = 'none';
-  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
-  document.getElementById(id).style.display = 'block';
-}
-function goHome() {
-  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
-  document.getElementById('home').style.display = 'block';
-}
-let count = 0;
+const $=id=>document.getElementById(id);
+function show(id){$('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.style.display='none');$(id).style.display='block';if(id!=='quran')$('audio').pause();scrollTo(0,0)}
+function goHome(){document.querySelectorAll('.panel').forEach(p=>p.style.display='none');$('home').style.display='block';$('audio').pause();scrollTo(0,0)}
+function load(k,d){try{const value=JSON.parse(localStorage.getItem(k));return value===null?d:value}catch(e){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 
-function increase() {
-  count++;
-  document.getElementById('count').textContent = count;
-}
+/* الأذكار */
+(()=>{
+const kursi='﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾';
+const b='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ';
+const quls=[
+[b+'﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾',3],
+[b+'﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾',3],
+[b+'﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾',3]];
+const sayyid='اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ';
+const day=(open,bik)=>[[kursi,1],...quls,
+[open+' الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',1],
+[bik,1],[sayyid,1],
+['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',3],
+['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',3],
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100]];
+const tasbih=n=>[['سُبْحَانَ اللَّهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللَّهُ أَكْبَرُ',n]];
+const data={
+'الصباح':day('أَصْبَحْنَا وَأَصْبَحَ','اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ'),
+'المساء':day('أَمْسَيْنَا وَأَمْسَى','اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ'),
+'بعد الصلاة':[['أَسْتَغْفِرُ اللَّهَ',3],['اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',1],...tasbih(33),['لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',1],[kursi,1]],
+'النوم':[[kursi,1],...quls,['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',1],['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',3],...tasbih(34)]};
 
-function resetCount() {
-  count = 0;
-  document.getElementById('count').textContent = count;
-}
+const more=[['يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',1],['اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ',1],['اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ',1]];
+data['الصباح'].push(...more,['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',3],['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',1],['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',100]);
+data['المساء'].push(...more,['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',3]);
+const today=new Date().toDateString();let s=load('adhkar',{});if(!s||s.date!==today||!s.n)s={date:today,n:{}};
+[['morning','🌅 أذكار الصباح','الصباح'],['evening','🌙 أذكار المساء','المساء'],['prayer','🕌 أذكار بعد الصلاة','بعد الصلاة'],['sleep','🛏️ أذكار النوم','النوم']].forEach(([id,title,key])=>{
+const sec=$(id);sec.innerHTML='<h2>'+title+'</h2><p>اضغط على الذكر للعدّ.</p>';
+data[key].forEach(([text,max],i)=>{
+const el=document.createElement('div'),k=id+i;el.className='dhikr z';
+const paint=()=>{const c=Number(s.n[k])||0;el.textContent='';el.append(document.createTextNode(text));const b=document.createElement('b');b.textContent=c>=max?'✓ تم':c+' / '+max;el.appendChild(b);el.classList.toggle('ok',c>=max);el.setAttribute('aria-label','عدد التكرار '+Math.min(c,max)+' من '+max)};
+el.setAttribute('role','button');el.tabIndex=0;const increment=()=>{const current=Number(s.n[k])||0;if(current<max){s.n[k]=current+1;store('adhkar',s);paint()}};el.onclick=increment;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();increment()}};
+paint();sec.appendChild(el)});
+sec.insertAdjacentHTML('beforeend','<button class="back" onclick="goHome()">العودة للرئيسية</button>')});
+})();
 
+/* الاستغفار */
+(()=>{
+let s=load('istighfar',{n:0,total:0});if(!s||typeof s!=='object')s={n:0,total:0};s.n=Math.max(0,Number(s.n)||0);s.total=Math.max(s.n,Number(s.total)||0);
+const paint=()=>{$('istCount').textContent=s.n;$('istInfo').textContent='أتممت '+Math.floor(s.n/100)+' مائة • الإجمالي: '+s.total;store('istighfar',s)};
+$('istAdd').onclick=()=>{s.n++;s.total++;if(navigator.vibrate)navigator.vibrate(s.n%100?15:200);paint()};
+$('istReset').onclick=()=>{s.n=0;paint()};
+const updatePhrase=()=>{$('istAdd').textContent=$('phrase').value};$('phrase').onchange=updatePhrase;updatePhrase();
+paint();
+})();
 
-const surahs = [
-"الفاتحة","البقرة","آل عمران","النساء","المائدة",
-"الأنعام","الأعراف","الأنفال","التوبة","يونس",
-"هود","يوسف","الرعد","إبراهيم","الحجر",
-"النحل","الإسراء","الكهف","مريم","طه",
-"الأنبياء","الحج","المؤمنون","النور","الفرقان",
-"الشعراء","النمل","القصص","العنكبوت","الروم",
-"لقمان","السجدة","الأحزاب","سبأ","فاطر",
-"يس","الصافات","ص","الزمر","غافر",
-"فصلت","الشورى","الزخرف","الدخان","الجاثية",
-"الأحقاف","محمد","الفتح","الحجرات","ق",
-"الذاريات","الطور","النجم","القمر","الرحمن",
-"الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
-"الصف","الجمعة","المنافقون","التغابن","الطلاق",
-"التحريم","الملك","القلم","الحاقة","المعارج",
-"نوح","الجن","المزمل","المدثر","القيامة",
-"الإنسان","المرسلات","النبأ","النازعات","عبس",
-"التكوير","الانفطار","المطففين","الانشقاق","البروج",
-"الطارق","الأعلى","الغاشية","الفجر","البلد",
-"الشمس","الليل","الضحى","الشرح","التين",
-"العلق","القدر","البينة","الزلزلة","العاديات",
-"القارعة","التكاثر","العصر","الهمزة","الفيل",
-"قريش","الماعون","الكوثر","الكافرون","النصر",
-"المسد","الإخلاص","الفلق","الناس"
-];
+/* المصحف */
+(()=>{
+const names='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
+const pages=[1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
+const sel=$('surahSelect'),audio=$('audio'),viewer=$('mushafViewer'),full=$('mushafFull');
+names.forEach((name,i)=>sel.add(new Option((i+1)+' - '+name,String(i+1))));
+let page=1,scale=1,panX=0,panY=0,touchStartX=0,touchStartY=0,pinchStartDistance=0,pinchStartScale=1,pinching=false;
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+function applyTransform(){full.style.transform=`translate(${panX}px,${panY}px) scale(${scale})`}
+function zoom(v){scale=clamp(v,1,4);if(scale===1){panX=0;panY=0}applyTransform()}
+function surahForPage(p){let index=0;for(let i=0;i<pages.length;i++){if(pages[i]<=p)index=i;else break}return index}
+function updateQuranStatus(){const index=surahForPage(page);$('quranStatus').textContent='السورة الأقرب لهذه الصفحة: '+names[index]+' • الصفحة '+page+' من 604'}
+function go(p){p=Number(p);if(!Number.isInteger(p)||p<1||p>604)return;page=p;$('quranPage').value=p;const surahValue=String(surahForPage(p)+1);if(sel.value!==surahValue){sel.value=surahValue;setAudio()}$('mushafPage').src=full.src='https://api.islamic.app/v1/mushaf/page/'+p+'.svg?font=uthmani&theme=light&width=720';zoom(1);store('page',p);updateQuranStatus();$('prev').disabled=p===1;$('next').disabled=p===604}
+function setAudio(){const number=String(sel.value||'1').padStart(3,'0');audio.pause();audio.src='https://server10.mp3quran.net/minsh/'+number+'.mp3';audio.load()}
+sel.onchange=()=>{const index=Number(sel.value)-1;if(index>=0&&index<pages.length){go(pages[index]);setAudio()}};
+$('quranPage').onchange=e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&value>=1&&value<=604)go(value);else{e.target.value=page;alert('من فضلك أدخل رقم صفحة من 1 إلى 604.')}};
+$('next').onclick=()=>go(page+1);$('prev').onclick=()=>go(page-1);
+function openViewer(){viewer.style.display='flex';zoom(1);if(viewer.requestFullscreen){const result=viewer.requestFullscreen();if(result&&result.catch)result.catch(()=>{})}}
+$('mushafPage').onclick=$('openFull').onclick=openViewer;
+function closeViewer(){viewer.style.display='none';if(document.fullscreenElement&&document.exitFullscreen){const result=document.exitFullscreen();if(result&&result.catch)result.catch(()=>{})}}
+$('close').onclick=closeViewer;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&viewer.style.display==='flex')viewer.style.display='none'});
+const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+viewer.addEventListener('touchstart',e=>{if(e.touches.length===2){pinching=true;pinchStartDistance=Math.max(1,distance(e.touches));pinchStartScale=scale}else if(e.touches.length===1){pinching=false;touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}}, {passive:true});
+viewer.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();zoom(pinchStartScale*distance(e.touches)/pinchStartDistance)}else if(e.touches.length===1&&scale>1){e.preventDefault();const dx=e.touches[0].clientX-touchStartX,dy=e.touches[0].clientY-touchStartY;panX=clamp(panX+dx,-window.innerWidth*(scale-1)/2,window.innerWidth*(scale-1)/2);panY=clamp(panY+dy,-window.innerHeight*(scale-1)/2,window.innerHeight*(scale-1)/2);touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;applyTransform()}}, {passive:false});
+viewer.addEventListener('touchend',e=>{if(pinching){if(e.touches.length<2)pinching=false;return}if(scale>1||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStartX,dy=Math.abs(e.changedTouches[0].clientY-touchStartY);if(Math.abs(dx)>60&&Math.abs(dx)>dy)go(page+(dx>0?1:-1))},{passive:true});
+full.onerror=()=>{full.alt='تعذر تحميل صفحة المصحف. تحقق من اتصال الإنترنت ثم أعد المحاولة.'};
+$('mushafPage').onerror=()=>{$('mushafPage').alt='تعذر تحميل صفحة المصحف. تحقق من اتصال الإنترنت ثم أعد المحاولة.'};
+const savedPage=Number(load('page',1));go(Number.isInteger(savedPage)&&savedPage>=1&&savedPage<=604?savedPage:1);
+sel.value=String(surahForPage(page)+1);setAudio();
 
-window.addEventListener('load', function() {
-  const surahSelect = document.getElementById('surahSelect');
-  const quranPage = document.getElementById('quranPage');
-  const mushafPage = document.getElementById('mushafPage');
-const quranAudio = document.getElementById('quranAudio');
-  if (!surahSelect || !quranPage || !mushafPage || !quranAudio) {
-    alert('يوجد عنصر ناقص في صفحة القرآن');
-    return;
-  }
-
-  const surahPages = [
-    1,2,50,77,106,128,151,177,187,208,
-    221,235,249,255,262,267,282,293,305,312,
-    322,332,342,350,359,367,377,385,396,404,
-    411,415,418,428,434,440,446,453,458,467,
-    477,483,489,496,499,502,507,511,515,518,
-    520,523,526,528,531,534,537,542,545,549,
-    551,553,554,556,558,560,562,564,566,568,
-    570,572,574,575,577,578,580,582,583,585,
-    586,587,587,589,590,591,591,592,593,594,
-    595,595,596,597,597,598,598,599,599,600,
-    600,601,601,602,602,603,603,604,604,604,
-    604,604,604,604
-  ];
-
-  surahs.forEach((name, index) => {
-    const option = document.createElement('option');
-    option.value = index + 1;
-    option.textContent = (index + 1) + ' - ' + name;
-    surahSelect.appendChild(option);
-  });
-  let mushafPagesData = null;
-let mushafJuzData = null;
-let mushafHizbData = null;
-
-const mushafMetadataReady = Promise.all([
-  fetch('https://raw.githubusercontent.com/Mushaf-Learning/quran-text/main/metadata/pages.json')
-    .then(response => response.json()),
-
-  fetch('https://raw.githubusercontent.com/Mushaf-Learning/quran-text/main/metadata/quran-data.xml')
-    .then(response => response.text())
-]).then(([pages, xml]) => {
-  const doc = new DOMParser().parseFromString(xml, 'text/xml');
-
-  mushafPagesData = pages;
-
-  mushafJuzData = Array.from(
-    doc.querySelectorAll('juzs juz')
-  ).map(item => ({
-    index: Number(item.getAttribute('index')),
-    sura: Number(item.getAttribute('sura')),
-    aya: Number(item.getAttribute('aya'))
-  }));
-
-  mushafHizbData = Array.from(
-    doc.querySelectorAll('hizbs quarter')
-  ).map(item => ({
-    index: Number(item.getAttribute('index')),
-    sura: Number(item.getAttribute('sura')),
-    aya: Number(item.getAttribute('aya'))
-  }));
-});
-
-  function showMushafPage(page) {
-  page = Number(page);
-
-  if (!Number.isInteger(page) || page < 1 || page > 604) {
-    return;
-  }
-
-  quranPage.value = page;
-
-  mushafPage.src =
-    'https://api.islamic.app/v1/mushaf/page/' +
-    page +
-    '.svg?font=uthmani&theme=light&width=720';
-
-  mushafFull.src = mushafPage.src;
-  mushafPage.onclick = openMushaf;
-
-  document.getElementById('juzNumber').textContent =
-    'الصفحة ' + page;
-
-  document.getElementById('hizbNumber').textContent =
-    'المصحف الشريف';
-}
-
-  if (!pageInfo) return;
-
-  const isBeforeOrAt = item =>
-    item.sura < pageInfo.sura ||
-    (item.sura === pageInfo.sura &&
-     item.aya <= pageInfo.aya);
-
-  const currentJuz = mushafJuzData
-    .filter(isBeforeOrAt)
-    .pop();
-
-  const currentQuarter = mushafHizbData
-    .filter(isBeforeOrAt)
-    .pop();
-
-  if (currentJuz) {
-    document.getElementById('juzNumber').textContent =
-      'الجزء ' + currentJuz.index;
-  }
-
-  if (currentQuarter) {
-    document.getElementById('hizbNumber').textContent =
-      'الحزب ' + Math.ceil(currentQuarter.index / 4);
-  }
-});
-}
-
-function closeMushaf() {
-  document.getElementById('mushafViewer').style.display = 'none';
-}
-  window.closeMushaf = closeMushaf;
-  let mushafScale = 1;
-let mushafStartDistance = 0;
-let mushafStartScale = 1;
-
-const mushafViewer = document.getElementById('mushafViewer');
-const mushafFull = document.getElementById('mushafFull');
-
-mushafViewer.addEventListener('touchstart', function(e) {
-  if (e.touches.length === 2) {
-    mushafStartDistance = Math.hypot(
-      e.touches[0].clientX - e.touches[1].clientX,
-      e.touches[0].clientY - e.touches[1].clientY
-    );
-    mushafStartScale = mushafScale;
-  }
-});
-
-mushafViewer.addEventListener('touchmove', function(e) {
-  if (e.touches.length === 2) {
-    e.preventDefault();
-
-    const distance = Math.hypot(
-      e.touches[0].clientX - e.touches[1].clientX,
-      e.touches[0].clientY - e.touches[1].clientY
-    );
-
-    mushafScale = Math.min(4, Math.max(1, mushafStartScale * distance / mushafStartDistance));
-    mushafFull.style.transform = 'scale(' + mushafScale + ')';
-  }
-}, { passive: false });
-
-function resetMushafZoom() {
-  mushafScale = 1;
-  mushafFull.style.transform = 'scale(1)';
-}
-let swipeStartX = 0;
-let swipeStartY = 0;
-
-mushafViewer.addEventListener('touchstart', function(e) {
-  if (e.touches.length === 1) {
-    swipeStartX = e.touches[0].clientX;
-    swipeStartY = e.touches[0].clientY;
-  }
-});
-
-mushafViewer.addEventListener('touchend', function(e) {
-  if (e.changedTouches.length !== 1) {
-    return;
-  }
-
-  const endX = e.changedTouches[0].clientX;
-  const endY = e.changedTouches[0].clientY;
-
-  const diffX = swipeStartX - endX;
-  const diffY = Math.abs(swipeStartY - endY);
-
-  if (Math.abs(diffX) > 60 && Math.abs(diffX) > diffY) {
-    if (diffX > 0) {
-      showMushafPage(Number(quranPage.value) - 1);
-    } else {
-      showMushafPage(Number(quranPage.value) + 1);
-    }
-  }
-});
-  surahSelect.addEventListener('change', function() {
-  const surahNumber = Number(this.value);
-
-  if (surahNumber >= 1 && surahNumber <= 114) {
-    const surahFile = String(surahNumber).padStart(3, '0');
-
-    quranAudio.src =
-      'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/' +
-      surahFile + '.mp3';
-
-    quranAudio.load();
-
-showMushafPage(surahPages[surahNumber - 1]);
-  }
-});
-
-  quranPage.addEventListener('change', function() {
-    showMushafPage(this.value);
-  });
-});
-
+/* حفظ عداد التسبيح الرئيسي */
+(()=>{let total=Math.max(0,Number(load('tasbeehCount',0))||0);const paint=()=>{$('count').textContent=total;store('tasbeehCount',total)};$('tasbeehAdd').onclick=()=>{total++;paint();if(navigator.vibrate)navigator.vibrate(15)};$('tasbeehReset').onclick=()=>{if(confirm('هل تريد تصفير عداد التسبيح؟')){total=0;paint()}};paint()})();
+})();
 </script>
-<!-- إعادة محاولة نشر الموقع -->
-  <div id="mushafViewer">
-
-  <div id="mushafTopBar">
-    <span id="juzNumber">الجزء --</span>
-    <span id="hizbNumber">الحزب --</span>
-
-    <button onclick="openAudioOptions()">
-      استماع 🔊
-    </button>
-  </div>
-
-  <button onclick="closeMushaf()">إغلاق ✖</button>
-
-  <img id="mushafFull" src="" alt="المصحف الشريف">
-
-</div>
+</body>
+</html>
