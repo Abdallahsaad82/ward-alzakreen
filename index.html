@@ -285,7 +285,9 @@ window.addEventListener('scroll', function () {
   }
 });
 
-function go(p){p=Number(p);if(!Number.isInteger(p)||p<1||p>604)return;stopAudio();page=p;$('quranPage').value=p;const surahValue=String(surahForPage(p)+1);if(sel.value!==surahValue){sel.value=surahValue;setAudio()}$('mushafPage').src=full.src='https://api.islamic.app/v1/mushaf/page/'+p+'.svg?font=uthmani&theme=light&width=720';zoom(1);store('page',p);updateQuranStatus();$('prev').disabled=p===1;$('next').disabled=p===604;loadPageAyahs(p)}
+function go(p){p=Number(p);if(!Number.isInteger(p)||p<1||p>604)return;stopAudio();page=p;$('quranPage').value=p;const surahValue=String(surahForPage(p)+1);if(sel.value!==surahValue){sel.value=surahValue;setAudio()} full.src='https://api.islamic.app/v1/mushaf/page/'+p+'.svg?font=uthmani&theme=light&width=720';
+$('mushafPage').style.display='none';
+renderMushafPages(p);zoom(1);store('page',p);updateQuranStatus();$('prev').disabled=p===1;$('next').disabled=p===604;loadPageAyahs(p)}
 function setAudio(){const number=String(sel.value||'1').padStart(3,'0');audioMode='surah';audioQueue=[];audio.pause();audio.src='https://server10.mp3quran.net/minsh/'+number+'.mp3';audio.load();audioStatus.textContent='جاهز للاستماع إلى السورة كاملة بصوت الشيخ محمد صديق المنشاوي.'}
 $('playPage').onclick=()=>playAudioQueue(pageAyahs,'استماع الصفحة '+page+' كاملة');
 $('playAyah').onclick=()=>{const chosen=pageAyahs[Number(ayahSelect.value)];if(chosen)playAudioQueue([chosen],'استماع الآية '+chosen.surah+':'+chosen.ayah)};
