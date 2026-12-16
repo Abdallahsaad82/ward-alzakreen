@@ -29,6 +29,27 @@ button{background:#176747;color:#fff;border:0;padding:12px 20px;border-radius:12
 .count{font-size:55px;color:#145a42;text-align:center;margin:20px;font-variant-numeric:tabular-nums}
 button:disabled{opacity:.45;cursor:not-allowed}
 #mushafViewer img{transform-origin:center center;will-change:transform}
+  
+/* عرض المصحف بالتمرير الرأسي */
+#mushafPages {
+  width: 100%;
+  max-width: 720px;
+  margin: 12px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mushaf-sheet {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.07);
+}
+
 .quran-status{font-size:13px;color:#68776b;text-align:center}
 footer{text-align:center;padding:25px;color:#68776b;font-size:13px}
 #mushafViewer{display:none;position:fixed;inset:0;background:#fff;z-index:9999;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
