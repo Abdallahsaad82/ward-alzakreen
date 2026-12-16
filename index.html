@@ -158,16 +158,18 @@ const more=[['يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ
 data['الصباح'].push(...more,['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',3],['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',1],['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',100]);
 data['المساء'].push(...more,['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',3]);
 const today=new Date().toDateString();let s=load('adhkar',{});if(!s||s.date!==today||!s.n)s={date:today,n:{}};
+const paints=[];
 [['morning','🌅 أذكار الصباح','الصباح'],['evening','🌙 أذكار المساء','المساء'],['prayer','🕌 أذكار بعد الصلاة','بعد الصلاة'],['sleep','🛏️ أذكار النوم','النوم']].forEach(([id,title,key])=>{
-const sec=$(id);sec.innerHTML='<h2>'+title+'</h2><p>اضغط على الذكر للعدّ.</p>';
+const sec=$(id);const src=(id==='morning'||id==='evening')?'<p class="quran-status">المصدر: كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني</p>':'';sec.innerHTML='<h2>'+title+'</h2>'+src+'<p>اضغط على الذكر للعدّ.</p>';
 data[key].forEach(([text,max],i)=>{
 const el=document.createElement('div'),k=id+i;el.className='dhikr z';
 const paint=()=>{const c=Number(s.n[k])||0;el.textContent='';el.append(document.createTextNode(text));const b=document.createElement('b');b.textContent=c>=max?'✓ تم':c+' / '+max;el.appendChild(b);el.classList.toggle('ok',c>=max);el.setAttribute('aria-label','عدد التكرار '+Math.min(c,max)+' من '+max)};
-el.setAttribute('role','button');el.tabIndex=0;
+paints.push(paint);el.setAttribute('role','button');el.tabIndex=0;
 const increment=()=>{const current=Number(s.n[k])||0;if(current<max){s.n[k]=current+1;store('adhkar',s);paint()}};
 el.onclick=increment;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();increment()}};
 paint();sec.appendChild(el)});
-sec.insertAdjacentHTML('beforeend','<button class="back" data-home="1">العودة للرئيسية</button>')});
+sec.insertAdjacentHTML('beforeend','<button class="back" data-home="1">العودة للرئيسية</button><button class="reset-all" style="width:100%;background:#a33">تصفير العدادات كاملة</button>');
+sec.querySelector('.reset-all').onclick=()=>{if(confirm('هل تريد تصفير كل عدادات الأذكار؟')){s.n={};store('adhkar',s);paints.forEach(p=>p())}}});
 })()}catch(e){console.error(e)}
 
 /* الاستغفار */
