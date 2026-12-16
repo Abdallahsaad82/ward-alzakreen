@@ -250,8 +250,68 @@ function updateQuranStatus(){const index=surahForPage(page);$('quranStatus').tex
 const mushafPages = $('mushafPages');
 let nextMushafPage = 1;
 
-function appendMushafPages() {
+
+async function appendMushafPages() {
   let added = 0;
+
+  while (nextMushafPage <= 604 && added < 5) {
+    const p = nextMushafPage++;
+    const sheet = document.createElement('div');
+
+    sheet.className = 'mushaf-sheet';
+    sheet.dataset.page = p;
+    sheet.textContent = 'جارٍ تحميل الصفحة ' + p;
+
+    mushafPages.appendChild(sheet);
+    added++;
+
+    try {
+      const url =
+        'https://api.islamic.app/v1/mushaf/page/' +
+        p +
+        '.svg?font=uthmani&theme=light&width=720';
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error('تعذر تحميل الصفحة');
+      }
+
+      const svgText = await response.text();
+      sheet.innerHTML = svgText;
+
+      const svg = sheet.querySelector('svg');
+
+      if (!svg) {
+        throw new Error('ملف المصحف غير صالح');
+      }
+
+      svg.style.width = '100%';
+      svg.style.height = 'auto';
+      svg.style.display = 'block';
+
+      sheet.addEventListener('click', function(event) {
+        const ayahNode = event.target.closest('[data-ayah]');
+
+        if (!ayahNode || !sheet.contains(ayahNode)) return;
+
+        const ayahKey = ayahNode.getAttribute('data-ayah');
+
+        mushafPages.dataset.selectedAyah = ayahKey;
+
+        audioStatus.textContent =
+          'تم تحديد الآية ' + ayahKey +
+          '، جاهز لإضافة الاستماع إليها.';
+      });
+
+    } catch (error) {
+      sheet.textContent =
+        'تعذر تحميل الصفحة ' + p +
+        '. تحقق من الإنترنت وحاول مرة أخرى.';
+    }
+  }
+}
+
 
   while (nextMushafPage <= 604 && added < 5) {
     const p = nextMushafPage++;
