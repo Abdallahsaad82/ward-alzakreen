@@ -55,6 +55,69 @@ footer{text-align:center;padding:25px;color:#68776b;font-size:13px}
 #mushafViewer{display:none;position:fixed;inset:0;background:#fff;z-index:9999;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
 #mushafViewer img{width:100%;height:100%;object-fit:contain}
 #mushafViewer button{position:absolute;top:env(safe-area-inset-top,0px);left:0;z-index:2;opacity:.6;padding:6px 10px;font-size:13px}
+
+/* شريط الاستماع الثابت أسفل شاشة المصحف */
+#quran {
+  padding-bottom: 300px;
+}
+
+#pageListenBox {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 650px;
+  max-height: 42vh;
+  overflow-y: auto;
+  z-index: 9998;
+  margin: 0;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -3px 15px rgba(0,0,0,.15);
+}
+
+#pageListenBox button {
+  padding: 9px 12px;
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+#pageListenBox audio {
+  margin-top: 5px;
+}
+
+/* شريط الاستماع الثابت أسفل شاشة المصحف */
+#quran {
+  padding-bottom: 300px;
+}
+
+#pageListenBox {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 650px;
+  max-height: 42vh;
+  overflow-y: auto;
+  z-index: 9998;
+  margin: 0;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -3px 15px rgba(0,0,0,.15);
+}
+
+#pageListenBox button {
+  padding: 9px 12px;
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+#pageListenBox audio {
+  margin-top: 5px;
+}
+
 </style>
 </head>
 <body>
