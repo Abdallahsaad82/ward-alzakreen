@@ -245,6 +245,46 @@ function applyTransform(){full.style.transform=`translate(${panX}px,${panY}px) s
 function zoom(v){scale=clamp(v,1,4);if(scale===1){panX=0;panY=0}applyTransform()}
 function surahForPage(p){let index=0;for(let i=0;i<pages.length;i++){if(pages[i]<=p)index=i;else break}return index}
 function updateQuranStatus(){const index=surahForPage(page);$('quranStatus').textContent='السورة الأقرب لهذه الصفحة: '+names[index]+' • الصفحة '+page+' من 604'}
+  
+/* تحميل صفحات المصحف بالتتابع */
+const mushafPages = $('mushafPages');
+let nextMushafPage = 1;
+
+function appendMushafPages() {
+  let added = 0;
+
+  while (nextMushafPage <= 604 && added < 5) {
+    const p = nextMushafPage++;
+    const img = document.createElement('img');
+
+    img.className = 'mushaf-sheet';
+    img.alt = 'صفحة المصحف رقم ' + p;
+    img.loading = 'lazy';
+    img.src =
+      'https://api.islamic.app/v1/mushaf/page/' +
+      p +
+      '.svg?font=uthmani&theme=light&width=720';
+
+    mushafPages.appendChild(img);
+    added++;
+  }
+}
+
+function renderMushafPages(startPage) {
+  mushafPages.innerHTML = '';
+  nextMushafPage = startPage;
+  appendMushafPages();
+}
+
+window.addEventListener('scroll', function () {
+  if (
+    window.innerHeight + window.scrollY >=
+    document.documentElement.scrollHeight - 700
+  ) {
+    appendMushafPages();
+  }
+});
+
 function go(p){p=Number(p);if(!Number.isInteger(p)||p<1||p>604)return;stopAudio();page=p;$('quranPage').value=p;const surahValue=String(surahForPage(p)+1);if(sel.value!==surahValue){sel.value=surahValue;setAudio()}$('mushafPage').src=full.src='https://api.islamic.app/v1/mushaf/page/'+p+'.svg?font=uthmani&theme=light&width=720';zoom(1);store('page',p);updateQuranStatus();$('prev').disabled=p===1;$('next').disabled=p===604;loadPageAyahs(p)}
 function setAudio(){const number=String(sel.value||'1').padStart(3,'0');audioMode='surah';audioQueue=[];audio.pause();audio.src='https://server10.mp3quran.net/minsh/'+number+'.mp3';audio.load();audioStatus.textContent='جاهز للاستماع إلى السورة كاملة بصوت الشيخ محمد صديق المنشاوي.'}
 $('playPage').onclick=()=>playAudioQueue(pageAyahs,'استماع الصفحة '+page+' كاملة');
